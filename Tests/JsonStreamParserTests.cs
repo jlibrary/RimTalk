@@ -236,5 +236,29 @@ public class JsonStreamParserTests
         Assert.Equal("rule 1", res2[0].directives![0]);
         Assert.Equal("rule 2", res2[0].directives![1]);
     }
+
+    [Fact]
+    public void JsonUtil_Deserialize_EscapesRawControlCharsInsideStrings()
+    {
+        string raw = "{\"name\": \"Lucy\",\n\"text\": \"Line 1\r\nLine 2\tEnd\", \"interaction\": \"Chitchat\"}";
+
+        var result = JsonUtil.DeserializeFromJson<TestDialogueItem>(raw);
+
+        Assert.NotNull(result);
+        Assert.Equal("Lucy", result.name);
+        Assert.Equal("Line 1\r\nLine 2\tEnd", result.text);
+        Assert.Equal("Chitchat", result.interaction);
+    }
+
+    [Fact]
+    public void JsonStreamParser_ParsesObjectWithRawNewlineInsideString()
+    {
+        var parser = new JsonStreamParser<TestDialogueItem>();
+        var result = parser.Parse("{\"name\":\"Lucy\",\"text\":\"First line\nSecond line\"}");
+
+        Assert.Single(result);
+        Assert.Equal("Lucy", result[0].name);
+        Assert.Equal("First line\nSecond line", result[0].text);
+    }
 }
 

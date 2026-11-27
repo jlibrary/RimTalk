@@ -36,12 +36,17 @@ public static class AIService
         var apiLog = ApiHistory.AddRequest(request, Channel.Stream);
         var lastApiLog = apiLog;
         bool delivered = false;
+        string unmatchedName = null;
 
         Action<TalkResponse> onResponse = response =>
         {
             if (IsCancellationRequested()) return;
             var pawnState = request.ResolvePawnState(response.Name);
-            if (pawnState == null) return;
+            if (pawnState == null)
+            {
+                unmatchedName ??= response.Name ?? "";
+                return;
+            }
 
             response.TalkType = request.TalkType;
 
@@ -62,6 +67,7 @@ public static class AIService
 
         var payload = await ExecuteWithRetry(apiLog, async client =>
         {
+            unmatchedName = null;
             // All prompt messages are already in prefixMessages, pass empty list for messages
             Payload result;
             try
@@ -89,6 +95,9 @@ public static class AIService
 
             return result;
         }, skipTokenIncrement: true);
+
+        if (!delivered && unmatchedName != null && string.IsNullOrEmpty(apiLog.Response) && !apiLog.IsError && string.IsNullOrEmpty(payload?.ErrorMessage))
+            ReportError(apiLog, payload, $"Unknown Speaker '{unmatchedName}' (JSON parsed, but no matching pawn found)");
 
         HandleFinalStatus(apiLog, payload);
         _firstInstruction = false;

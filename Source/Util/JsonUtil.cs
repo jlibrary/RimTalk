@@ -323,6 +323,21 @@ public static class JsonUtil
                 continue;
             }
 
+            if (c < ' ')
+            {
+                // RFC 8259 forbids raw control chars inside JSON strings; DataContractJsonSerializer rejects them.
+                switch (c)
+                {
+                    case '\n': sb.Append("\\n"); break;
+                    case '\r': sb.Append("\\r"); break;
+                    case '\t': sb.Append("\\t"); break;
+                    case '\b': sb.Append("\\b"); break;
+                    case '\f': sb.Append("\\f"); break;
+                    default: sb.Append($"\\u{(int)c:x4}"); break;
+                }
+                continue;
+            }
+
             sb.Append(c);
         }
 
