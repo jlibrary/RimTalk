@@ -12,6 +12,7 @@ namespace RimTalk.Error;
 public static class AIErrorHandler
 {
     private static bool _quotaWarningShown;
+    private static bool _creditWarningShown;
     private static int _pendingGenerationFailures;
     // Never reset (not even on load): the rotation notice is shown once per game session.
     private static int _retryMessageShown;
@@ -135,6 +136,10 @@ public static class AIErrorHandler
         {
             ShowQuotaWarning(ex);
         }
+        else if (IsOutOfCredits(ex))
+        {
+            ShowCreditWarning(ex);
+        }
         else
         {
             ShowGenerationWarning(ex);
@@ -155,6 +160,21 @@ public static class AIErrorHandler
             PendingMessages.Enqueue(() =>
             {
                 string message = "RimTalk.TalkService.QuotaReached".Translate();
+                Messages.Message(message, MessageTypeDefOf.NeutralEvent, false);
+            });
+        }
+    }
+
+    // HTTP 402 won't recover until the account is recharged, so report it once instead of every request.
+    private static void ShowCreditWarning(Exception ex)
+    {
+        if (!_creditWarningShown)
+        {
+            _creditWarningShown = true;
+            Logger.Warning(ex.Message);
+            PendingMessages.Enqueue(() =>
+            {
+                string message = $"{"RimTalk.TalkService.GenerationFailed".Translate()}: {ex.Message}";
                 Messages.Message(message, MessageTypeDefOf.NeutralEvent, false);
             });
         }
@@ -211,11 +231,16 @@ public static class AIErrorHandler
         return status >= 500 && Settings.Get()?.HideServerErrorNotifications == true;
     }
 
+    private static bool IsOutOfCredits(Exception ex)
+    {
+        return (ex as AIRequestException)?.Payload?.StatusCode == 402;
+    }
+
     private static void ShowRetryMessage(Exception ex, string nextModel)
     {
         if (IsHiddenServerError(ex)) return;
         // Quota errors are reported once by the final failure warning if every API fails.
-        if (ex is QuotaExceededException) return;
+        if (ex is QuotaExceededException || IsOutOfCredits(ex)) return;
         if (Interlocked.Exchange(ref _retryMessageShown, 1) == 1) return;
         PendingMessages.Enqueue(() =>
         {
