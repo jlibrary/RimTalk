@@ -68,14 +68,11 @@ public static class PromptService
                 if (Settings.Get().PlayerDialogueMode == Settings.PlayerDialogueMode.AIDriven)
                 {
                     var playerPersona = Settings.Get().PlayerPersona;
-                    if (!string.IsNullOrWhiteSpace(playerPersona))
-                    {
-                        string playerContext = $"{displayName} (Player)\nPersonality: {playerPersona.Trim()}";
-                        var playerState = Cache.Get(pawn);
-                        if (playerState != null) playerState.Context = playerContext;
-                        EnsureSectionSpacing(context);
-                        context.AppendLine($"[P{i + 1}]").AppendLine(playerContext.TrimEnd());
-                    }
+                    string playerContext = $"{displayName} (Player)\nPersonality: {playerPersona.Trim()}";
+                    var playerState = Cache.Get(pawn);
+                    if (playerState != null) playerState.Context = playerContext;
+                    EnsureSectionSpacing(context);
+                    context.AppendLine($"[P{i + 1}]").AppendLine(playerContext.TrimEnd());
                 }
                 continue;
             }
