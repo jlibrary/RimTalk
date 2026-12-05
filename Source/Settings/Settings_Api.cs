@@ -385,6 +385,13 @@ public partial class Settings
     
     private void DrawCloudProvidersSection(Listing_Standard listingStandard, RimTalkSettings settings)
     {
+        string cloudDesc = "RimTalk.Settings.CloudApiConfigurationsDesc".Translate();
+        Rect cloudDescRect = listingStandard.GetRect(Text.CalcHeight(cloudDesc, listingStandard.ColumnWidth));
+        GUI.color = Color.gray;
+        Widgets.Label(cloudDescRect, cloudDesc);
+        GUI.color = Color.white;
+        listingStandard.Gap(6f);
+
         // --- Table Headers ---
         Rect tableHeaderRect = listingStandard.GetRect(20f);
         float x = tableHeaderRect.x;
