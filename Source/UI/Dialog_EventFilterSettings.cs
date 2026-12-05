@@ -34,7 +34,8 @@ public class Dialog_EventFilterSettings : Window
         Text.Font = GameFont.Small;
 
         const float closeBtnHeight = 35f;
-        Rect contentRect = new Rect(inRect.x, inRect.y + 40f, inRect.width, inRect.height - 40f - closeBtnHeight - 10f);
+        float contentY = DrawBlockedKeywords(inRect, inRect.y + 40f);
+        Rect contentRect = new Rect(inRect.x, contentY, inRect.width, inRect.height - contentY - closeBtnHeight - 10f);
 
         // Pre-calculate content height offscreen
         GUI.BeginGroup(new Rect(-9999, -9999, 1, 1));
@@ -72,5 +73,36 @@ public class Dialog_EventFilterSettings : Window
         {
             Close();
         }
+    }
+
+    // Free-text block list so players can match events by the title they see, in their own language
+    private static float DrawBlockedKeywords(Rect inRect, float y)
+    {
+        var settings = Settings.Get();
+
+        y = DrawSectionHeader(inRect, y, "RimTalk.Settings.BlockedEventKeywords");
+
+        Rect fieldRect = new Rect(inRect.x, y, inRect.width, 28f);
+        settings.BlockedEventKeywords = Widgets.TextField(fieldRect, settings.BlockedEventKeywords ?? "");
+        y = fieldRect.yMax + 4f;
+
+        Text.Font = GameFont.Tiny;
+        GUI.color = Color.gray;
+        string tip = "RimTalk.Settings.BlockedEventKeywordsTip".Translate();
+        float tipHeight = Text.CalcHeight(tip, inRect.width);
+        Widgets.Label(new Rect(inRect.x, y, inRect.width, tipHeight), tip);
+        GUI.color = Color.white;
+        Text.Font = GameFont.Small;
+        y += tipHeight + 12f;
+
+        return DrawSectionHeader(inRect, y, "RimTalk.Settings.EventTypes");
+    }
+
+    private static float DrawSectionHeader(Rect inRect, float y, string labelKey)
+    {
+        GUI.color = Color.yellow;
+        Widgets.Label(new Rect(inRect.x, y, inRect.width, 24f), $"━━ {labelKey.Translate()} ━━");
+        GUI.color = Color.white;
+        return y + 28f;
     }
 }

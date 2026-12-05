@@ -70,6 +70,9 @@ public static class ArchivePatch
         var settings = Settings.Get();
         var enabledTypes = settings.EnabledArchivableTypes;
 
+        if (settings.IsEventBlockedByKeyword(archivable.ArchivedLabel?.StripTags()))
+            return false;
+
         // Messages are disabled by default unless explicitly enabled
         if (archivable is Message message)
         {

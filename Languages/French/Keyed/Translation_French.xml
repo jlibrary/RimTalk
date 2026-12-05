@@ -178,6 +178,9 @@ Conseils Cruciaux :
 - JSON : La variable {{json.format}} est vitale pour la logique de l'IA. Ne l'écrasez manuellement dans les entrées Système que si vous êtes un utilisateur expérimenté.</RimTalk.Settings.AdvancedHelpContent>
     
     <RimTalk.Settings.EventFilter>Filtre d'événements</RimTalk.Settings.EventFilter>
+    <RimTalk.Settings.BlockedEventKeywords>Bloquer par titre</RimTalk.Settings.BlockedEventKeywords>
+    <RimTalk.Settings.EventTypes>Types d'événements</RimTalk.Settings.EventTypes>
+    <RimTalk.Settings.BlockedEventKeywordsTip>Mots des titres de lettres séparés par des virgules, ex. : Mariage diplomatique, Opération ratée. Les événements correspondants ne sont jamais envoyés à l'IA.</RimTalk.Settings.BlockedEventKeywordsTip>
     <RimTalk.Settings.ApiKey>Clé API Cloud</RimTalk.Settings.ApiKey>
     <RimTalk.Settings.GetFreeApiKey>Obtenir une clé API gratuite</RimTalk.Settings.GetFreeApiKey>
     <RimTalk.Settings.AICooldown>Recharge de l'IA (s)</RimTalk.Settings.AICooldown>

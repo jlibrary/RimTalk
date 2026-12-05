@@ -179,6 +179,9 @@ Scriban 매직 (동적 콘텐츠)
 - JSON: {{json.format}} 변수는 AI 논리에 필수적입니다. 숙련된 사용자인 경우에만 시스템 항목에서 수동으로 덮어쓰세요.</RimTalk.Settings.AdvancedHelpContent>
     
     <RimTalk.Settings.EventFilter>이벤트 필터</RimTalk.Settings.EventFilter>
+    <RimTalk.Settings.BlockedEventKeywords>제목으로 차단</RimTalk.Settings.BlockedEventKeywords>
+    <RimTalk.Settings.EventTypes>이벤트 유형</RimTalk.Settings.EventTypes>
+    <RimTalk.Settings.BlockedEventKeywordsTip>편지 제목의 단어를 쉼표로 구분해 입력하세요. 예: 외교 결혼, 수술 실패. 일치하는 이벤트는 AI에 보내지 않습니다.</RimTalk.Settings.BlockedEventKeywordsTip>
     <RimTalk.Settings.ApiKey>클라우드 API 키</RimTalk.Settings.ApiKey>
     <RimTalk.Settings.GetFreeApiKey>무료 API 키 받기</RimTalk.Settings.GetFreeApiKey>
     <RimTalk.Settings.AICooldown>AI 재사용 대기시간 (초)</RimTalk.Settings.AICooldown>

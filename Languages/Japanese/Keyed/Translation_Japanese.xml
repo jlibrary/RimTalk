@@ -177,6 +177,9 @@ Scribanマジック (動的コンテンツ)
 - JSON：{{json.format}} 変数はAIの論理にとって不可欠です。上級ユーザーの場合のみ、システムエントリで手動で上書きしてください。</RimTalk.Settings.AdvancedHelpContent>
     
     <RimTalk.Settings.EventFilter>イベントフィルター</RimTalk.Settings.EventFilter>
+    <RimTalk.Settings.BlockedEventKeywords>タイトルでブロック</RimTalk.Settings.BlockedEventKeywords>
+    <RimTalk.Settings.EventTypes>イベントの種類</RimTalk.Settings.EventTypes>
+    <RimTalk.Settings.BlockedEventKeywordsTip>手紙のタイトルの語をカンマ区切りで入力してください。例：政略結婚, 手術失敗。一致するイベントはAIに送られません。</RimTalk.Settings.BlockedEventKeywordsTip>
     <RimTalk.Settings.ApiKey>クラウドAPIキー</RimTalk.Settings.ApiKey>
     <RimTalk.Settings.GetFreeApiKey>無料APIキーを取得</RimTalk.Settings.GetFreeApiKey>
     <RimTalk.Settings.AICooldown>AIクールダウン（秒）</RimTalk.Settings.AICooldown>

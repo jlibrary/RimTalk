@@ -174,6 +174,9 @@ Scriban 魔法 (动态内容)
 - JSON：{{json.format}} 变量对 AI 逻辑至关重要。仅在您是经验丰富的用户时，才在系统条目中手动覆盖它。</RimTalk.Settings.AdvancedHelpContent>
     
     <RimTalk.Settings.EventFilter>事件过滤器</RimTalk.Settings.EventFilter>
+    <RimTalk.Settings.BlockedEventKeywords>按标题屏蔽</RimTalk.Settings.BlockedEventKeywords>
+    <RimTalk.Settings.EventTypes>事件类型</RimTalk.Settings.EventTypes>
+    <RimTalk.Settings.BlockedEventKeywordsTip>用逗号分隔信件标题中的词语，例如：外交联姻, 手术失败。匹配的事件不会发送给 AI。</RimTalk.Settings.BlockedEventKeywordsTip>
     <RimTalk.Settings.ApiKey>云端 API 密钥</RimTalk.Settings.ApiKey>
     <RimTalk.Settings.GetFreeApiKey>获取免费 API 密钥</RimTalk.Settings.GetFreeApiKey>
     <RimTalk.Settings.AICooldown>AI 冷却时间（秒）</RimTalk.Settings.AICooldown>

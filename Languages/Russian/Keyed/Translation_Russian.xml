@@ -177,6 +177,9 @@
 - JSON: Переменная {{json.format}} жизненно важна для логики ИИ. Переопределяйте ее вручную в системных записях только если вы опытный пользователь.</RimTalk.Settings.AdvancedHelpContent>
     
     <RimTalk.Settings.EventFilter>Фильтр событий</RimTalk.Settings.EventFilter>
+    <RimTalk.Settings.BlockedEventKeywords>Блокировка по заголовку</RimTalk.Settings.BlockedEventKeywords>
+    <RimTalk.Settings.EventTypes>Типы событий</RimTalk.Settings.EventTypes>
+    <RimTalk.Settings.BlockedEventKeywordsTip>Слова из заголовков писем через запятую, например: Дипломатический брак, Операция провалена. Такие события не отправляются ИИ.</RimTalk.Settings.BlockedEventKeywordsTip>
     <RimTalk.Settings.ApiKey>Ключ API облака</RimTalk.Settings.ApiKey>
     <RimTalk.Settings.GetFreeApiKey>Получить бесплатный ключ API</RimTalk.Settings.GetFreeApiKey>
     <RimTalk.Settings.AICooldown>Кулдаун ИИ (сек)</RimTalk.Settings.AICooldown>

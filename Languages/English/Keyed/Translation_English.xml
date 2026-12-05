@@ -175,6 +175,9 @@ Crucial Tips:
 - JSON: The {{json.format}} variable is vital for AI logic. Only override it manually in System entries if you are an experienced user.</RimTalk.Settings.AdvancedHelpContent>
     
     <RimTalk.Settings.EventFilter>Event Filter</RimTalk.Settings.EventFilter>
+    <RimTalk.Settings.BlockedEventKeywords>Block by Title</RimTalk.Settings.BlockedEventKeywords>
+    <RimTalk.Settings.EventTypes>Event Types</RimTalk.Settings.EventTypes>
+    <RimTalk.Settings.BlockedEventKeywordsTip>Comma-separated words from letter titles, e.g. Diplomatic marriage, Surgery failed. Matching events are never sent to AI.</RimTalk.Settings.BlockedEventKeywordsTip>
     <RimTalk.Settings.ApiKey>Cloud API Key</RimTalk.Settings.ApiKey>
     <RimTalk.Settings.GetFreeApiKey>Get a free API key</RimTalk.Settings.GetFreeApiKey>
     <RimTalk.Settings.AICooldown>AI Cooldown (Seconds)</RimTalk.Settings.AICooldown>

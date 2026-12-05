@@ -88,6 +88,7 @@ public class RimTalkSettings : ModSettings
     public Dictionary<string, bool> EnabledArchivableTypes = new();
     public Dictionary<string, bool> FastTrackInteractions = new();
     public Dictionary<string, bool> EnabledThoughtDefs = new();
+    public string BlockedEventKeywords = "";
     public Dictionary<string, string> DetectedThinkingLevels = new();
     public bool DisplayTalkWhenDrafted = true;
     public bool AllowMonologue = true;
@@ -311,6 +312,7 @@ public class RimTalkSettings : ModSettings
         FastTrackInteractions ??= new Dictionary<string, bool>();
         Scribe_Collections.Look(ref EnabledThoughtDefs, "enabledThoughtDefs", LookMode.Value, LookMode.Value);
         EnabledThoughtDefs ??= new Dictionary<string, bool>();
+        Scribe_Values.Look(ref BlockedEventKeywords, "blockedEventKeywords", "");
         Scribe_Collections.Look(ref DetectedThinkingLevels, "detectedThinkingLevels", LookMode.Value, LookMode.Value);
         DetectedThinkingLevels ??= new Dictionary<string, string>();
         Scribe_Values.Look(ref AllowBabiesToTalk, "allowBabiesToTalk", true);
@@ -484,6 +486,22 @@ public class RimTalkSettings : ModSettings
     public bool IsThoughtEnabled(string defName)
     {
         return defName == null || !EnabledThoughtDefs.TryGetValue(defName, out bool enabled) || enabled;
+    }
+
+    private static readonly char[] KeywordSeparators = [',', '\n'];
+
+    /// <summary>Whether an event title contains any player-entered block keyword (case-insensitive).</summary>
+    public bool IsEventBlockedByKeyword(string label)
+    {
+        if (string.IsNullOrWhiteSpace(BlockedEventKeywords) || string.IsNullOrEmpty(label)) return false;
+
+        foreach (var raw in BlockedEventKeywords.Split(KeywordSeparators))
+        {
+            var keyword = raw.Trim();
+            if (keyword.Length > 0 && label.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0)
+                return true;
+        }
+        return false;
     }
 
     /// <summary>
