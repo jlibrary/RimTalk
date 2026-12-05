@@ -87,6 +87,7 @@ public class RimTalkSettings : ModSettings
     public bool? ShowQuickSettings = true;
     public Dictionary<string, bool> EnabledArchivableTypes = new();
     public Dictionary<string, bool> FastTrackInteractions = new();
+    public Dictionary<string, bool> EnabledThoughtDefs = new();
     public Dictionary<string, string> DetectedThinkingLevels = new();
     public bool DisplayTalkWhenDrafted = true;
     public bool AllowMonologue = true;
@@ -308,6 +309,8 @@ public class RimTalkSettings : ModSettings
         Scribe_Collections.Look(ref EnabledArchivableTypes, "enabledArchivableTypes", LookMode.Value, LookMode.Value);
         Scribe_Collections.Look(ref FastTrackInteractions, "fastTrackInteractions", LookMode.Value, LookMode.Value);
         FastTrackInteractions ??= new Dictionary<string, bool>();
+        Scribe_Collections.Look(ref EnabledThoughtDefs, "enabledThoughtDefs", LookMode.Value, LookMode.Value);
+        EnabledThoughtDefs ??= new Dictionary<string, bool>();
         Scribe_Collections.Look(ref DetectedThinkingLevels, "detectedThinkingLevels", LookMode.Value, LookMode.Value);
         DetectedThinkingLevels ??= new Dictionary<string, string>();
         Scribe_Values.Look(ref AllowBabiesToTalk, "allowBabiesToTalk", true);
@@ -475,6 +478,12 @@ public class RimTalkSettings : ModSettings
     public bool IsFastTrackInteraction(string defName)
     {
         return defName != null && FastTrackInteractions.TryGetValue(defName, out bool enabled) && enabled;
+    }
+
+    /// <summary>Thoughts are enabled unless the user explicitly unchecked them in the thought filter.</summary>
+    public bool IsThoughtEnabled(string defName)
+    {
+        return defName == null || !EnabledThoughtDefs.TryGetValue(defName, out bool enabled) || enabled;
     }
 
     /// <summary>

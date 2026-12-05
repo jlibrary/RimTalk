@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using RimTalk.Data;
 using RimTalk.Service;
+using RimTalk.UI;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -373,7 +374,8 @@ namespace RimTalk
 
             CheckboxLeft(col2Listing, "RimTalk.Settings.IncludeMood".Translate(), ref context.IncludeMood);
             col2Listing.Gap(2f);
-            CheckboxLeft(col2Listing, "RimTalk.Settings.IncludeThoughts".Translate(), ref context.IncludeThoughts);
+            DrawCheckboxWithGear(col2Listing, "RimTalk.Settings.IncludeThoughts".Translate(), ref context.IncludeThoughts,
+                () => Find.WindowStack.Add(new Dialog_ThoughtFilter()), "RimTalk.Settings.ThoughtFilterTitle");
             col2Listing.Gap(2f);
             CheckboxLeft(col2Listing, "RimTalk.Settings.IncludeRelations".Translate(), ref context.IncludeRelations);
             col2Listing.Gap(2f);
@@ -418,6 +420,25 @@ namespace RimTalk
 
             float tallerColumnHeight = Mathf.Max(col1Listing.CurHeight, Mathf.Max(col2Listing.CurHeight, col3Listing.CurHeight));
             listing.Gap(tallerColumnHeight + 12f);
+        }
+
+        private static void DrawCheckboxWithGear(Listing_Standard listing, string label, ref bool checkOn, Action onGearClicked, string gearTooltipKey)
+        {
+            const float gearSize = 22f;
+            const float gap = 6f;
+
+            Rect rowRect = listing.GetRect(24f);
+            Rect checkRect = new Rect(rowRect.x, rowRect.y, rowRect.width - gearSize - gap, 24f);
+            UIUtil.CheckboxLabeledLeft(checkRect, label, ref checkOn);
+
+            Rect gearRect = new Rect(rowRect.xMax - gearSize, rowRect.y + 1f, gearSize, gearSize);
+            var gearIcon = ContentFinder<Texture2D>.Get("UI/Icons/Options/OptionsGeneral");
+            if (Widgets.ButtonImage(gearRect, gearIcon, new Color(0.85f, 0.85f, 0.85f), GenUI.MouseoverColor))
+            {
+                SoundDefOf.Click.PlayOneShotOnCamera();
+                onGearClicked();
+            }
+            TooltipHandler.TipRegion(gearRect, gearTooltipKey.Translate());
         }
 
         private void DrawCheckboxWithNumericInput(Listing_Standard listing, string labelKey, ref bool checkboxVal, ref int intVal, ref string buffer, int min, int max, Action onGearClicked = null, string gearTooltipKey = null)

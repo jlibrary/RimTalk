@@ -191,6 +191,8 @@ Scriban 魔法 (動態內容)
     <RimTalk.Settings.SettingsButton>設定</RimTalk.Settings.SettingsButton>
     <RimTalk.Settings.FastTrackInteractionsTitle>快速互動</RimTalk.Settings.FastTrackInteractionsTitle>
     <RimTalk.Settings.FastTrackInteractionsDesc>選擇哪些互動應立即觸發對話（跳過常規對話冷卻）。未選中的互動將遵循標準冷卻時間。</RimTalk.Settings.FastTrackInteractionsDesc>
+    <RimTalk.Settings.ThoughtFilterTitle>想法過濾器</RimTalk.Settings.ThoughtFilterTitle>
+    <RimTalk.Settings.ThoughtFilterDesc>未勾選的想法將被 AI 忽略：不會觸發對話、不會出現在小人上下文中，也不會被記錄為小人記憶。</RimTalk.Settings.ThoughtFilterDesc>
     <RimTalk.Settings.SelectAll>全選</RimTalk.Settings.SelectAll>
     <RimTalk.Settings.DeselectAll>全部取消</RimTalk.Settings.DeselectAll>
     <RimTalk.Settings.AllowSimultaneousConversations>允許同時進行多個對話</RimTalk.Settings.AllowSimultaneousConversations>

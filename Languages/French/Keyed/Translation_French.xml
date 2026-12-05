@@ -191,6 +191,8 @@ Conseils Cruciaux :
     <RimTalk.Settings.SettingsButton>Réglages</RimTalk.Settings.SettingsButton>
     <RimTalk.Settings.FastTrackInteractionsTitle>Interactions prioritaires</RimTalk.Settings.FastTrackInteractionsTitle>
     <RimTalk.Settings.FastTrackInteractionsDesc>Sélectionnez les interactions qui doivent déclencher immédiatement un dialogue en ignorant le délai habituel. Les interactions non sélectionnées suivront l'intervalle normal.</RimTalk.Settings.FastTrackInteractionsDesc>
+    <RimTalk.Settings.ThoughtFilterTitle>Filtre de pensées</RimTalk.Settings.ThoughtFilterTitle>
+    <RimTalk.Settings.ThoughtFilterDesc>Les pensées décochées sont ignorées par l'IA : elles ne déclenchent pas de dialogue, n'apparaissent pas dans le contexte du pion et ne sont pas enregistrées comme souvenirs.</RimTalk.Settings.ThoughtFilterDesc>
     <RimTalk.Settings.SelectAll>Tout sélectionner</RimTalk.Settings.SelectAll>
     <RimTalk.Settings.DeselectAll>Tout désélectionner</RimTalk.Settings.DeselectAll>
     <RimTalk.Settings.AllowSimultaneousConversations>Conversations simultanées</RimTalk.Settings.AllowSimultaneousConversations>

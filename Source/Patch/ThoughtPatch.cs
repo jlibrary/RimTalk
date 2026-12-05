@@ -17,6 +17,7 @@ public static class ThoughtTracker
     public static void TryMarkAsProcessed(Pawn pawn, Thought thought)
     {
         if (pawn == null || thought == null || thought.def == null) return;
+        if (!Settings.Get().IsThoughtEnabled(thought.def.defName)) return;
         if (pawn.IsEnemy() || pawn.IsInDanger(true) || pawn.IsInCombat()) return;
 
         var hediff = Hediff_Persona.GetOrAddNew(pawn);

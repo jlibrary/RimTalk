@@ -190,6 +190,8 @@ Scribanマジック (動的コンテンツ)
     <RimTalk.Settings.SettingsButton>設定</RimTalk.Settings.SettingsButton>
     <RimTalk.Settings.FastTrackInteractionsTitle>優先インタラクション</RimTalk.Settings.FastTrackInteractionsTitle>
     <RimTalk.Settings.FastTrackInteractionsDesc>通常の会話クールダウンをスキップして即座に会話を生成するインタラクションを選択します。選択されていないインタラクションは通常のクールダウンに従います。</RimTalk.Settings.FastTrackInteractionsDesc>
+    <RimTalk.Settings.ThoughtFilterTitle>思考フィルター</RimTalk.Settings.ThoughtFilterTitle>
+    <RimTalk.Settings.ThoughtFilterDesc>チェックを外した思考はAIに無視されます：会話のきっかけにならず、ポーンのコンテキストにも含まれず、ポーンの記憶にも記録されません。</RimTalk.Settings.ThoughtFilterDesc>
     <RimTalk.Settings.SelectAll>すべて選択</RimTalk.Settings.SelectAll>
     <RimTalk.Settings.DeselectAll>すべて解除</RimTalk.Settings.DeselectAll>
     <RimTalk.Settings.AllowSimultaneousConversations>複数の同時会話を許可</RimTalk.Settings.AllowSimultaneousConversations>

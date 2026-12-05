@@ -31,6 +31,9 @@ public static class MemoryHookService
         if (Current.ProgramState != ProgramState.Playing || thought?.pawn == null)
             return;
 
+        if (!Settings.Get().IsThoughtEnabled(thought.def?.defName))
+            return;
+
         // Suppress thoughts generated during social interactions (e.g. insults, slighted, kind words)
         if (PatchPawnInteractionsTrackerTryInteractWith.InInteraction)
             return;

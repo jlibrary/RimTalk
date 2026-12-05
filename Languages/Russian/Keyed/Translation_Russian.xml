@@ -190,6 +190,8 @@
     <RimTalk.Settings.SettingsButton>Настройки</RimTalk.Settings.SettingsButton>
     <RimTalk.Settings.FastTrackInteractionsTitle>Приоритетные взаимодействия</RimTalk.Settings.FastTrackInteractionsTitle>
     <RimTalk.Settings.FastTrackInteractionsDesc>Выберите взаимодействия, которые должны немедленно запускать диалог в обход обычной перезарядки. Невыбранные взаимодействия будут следовать стандартному интервалу.</RimTalk.Settings.FastTrackInteractionsDesc>
+    <RimTalk.Settings.ThoughtFilterTitle>Фильтр мыслей</RimTalk.Settings.ThoughtFilterTitle>
+    <RimTalk.Settings.ThoughtFilterDesc>Снятые мысли игнорируются ИИ: они не вызывают диалог, не попадают в контекст пешки и не записываются в её память.</RimTalk.Settings.ThoughtFilterDesc>
     <RimTalk.Settings.SelectAll>Выбрать все</RimTalk.Settings.SelectAll>
     <RimTalk.Settings.DeselectAll>Снять все</RimTalk.Settings.DeselectAll>
     <RimTalk.Settings.AllowSimultaneousConversations>Одновременные разговоры</RimTalk.Settings.AllowSimultaneousConversations>

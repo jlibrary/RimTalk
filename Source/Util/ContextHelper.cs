@@ -43,7 +43,9 @@ public static class ContextHelper
         var thoughts = new List<Thought>();
         pawn?.needs?.mood?.thoughts?.GetAllMoodThoughts(thoughts);
 
+        var settings = Settings.Get();
         return thoughts
+            .Where(t => settings.IsThoughtEnabled(t.def?.defName))
             .GroupBy(t => t.def.defName)
             .ToDictionary(g => g.First(), g => g.Sum(t => t.MoodOffset()));
     }

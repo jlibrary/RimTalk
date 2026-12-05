@@ -192,6 +192,8 @@ Scriban 매직 (동적 콘텐츠)
     <RimTalk.Settings.SettingsButton>설정</RimTalk.Settings.SettingsButton>
     <RimTalk.Settings.FastTrackInteractionsTitle>빠른 처리 상호작용</RimTalk.Settings.FastTrackInteractionsTitle>
     <RimTalk.Settings.FastTrackInteractionsDesc>일반 대화 쿨다운을 건너뛰고 즉시 대화를 생성할 상호작용을 선택합니다. 선택되지 않은 상호작용은 기본 쿨다운 주기를 따릅니다.</RimTalk.Settings.FastTrackInteractionsDesc>
+    <RimTalk.Settings.ThoughtFilterTitle>생각 필터</RimTalk.Settings.ThoughtFilterTitle>
+    <RimTalk.Settings.ThoughtFilterDesc>체크 해제한 생각은 AI가 무시합니다: 대화를 유발하지 않고, 폰 컨텍스트에 포함되지 않으며, 폰 기억에도 기록되지 않습니다.</RimTalk.Settings.ThoughtFilterDesc>
     <RimTalk.Settings.SelectAll>모두 선택</RimTalk.Settings.SelectAll>
     <RimTalk.Settings.DeselectAll>모두 해제</RimTalk.Settings.DeselectAll>
     <RimTalk.Settings.AllowSimultaneousConversations>동시 대화 허용</RimTalk.Settings.AllowSimultaneousConversations>
