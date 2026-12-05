@@ -2,6 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
+using RimTalk.Patch;
 using RimTalk.Util;
 using RimWorld;
 using UnityEngine;
@@ -70,6 +71,7 @@ public static class EventService
             {
                 if (letter == null || !seenLetters.Add(letter)) continue;
                 if (!IsLetterMapRelevant(letter, map) || IsInspirationLetter(letter)) continue;
+                if (!ArchivePatch.IsArchivableEnabled(letter)) continue;
 
                 var label = letter.Label.ToString().Trim().StripTags();
                 if (string.IsNullOrEmpty(label)) continue;
@@ -105,6 +107,7 @@ public static class EventService
             {
                 if (archivable is not Letter letter || !seenLetters.Add(letter)) continue;
                 if (!IsLetterMapRelevant(letter, map) || IsInspirationLetter(letter)) continue;
+                if (!ArchivePatch.IsArchivableEnabled(letter)) continue;
 
                 var label = letter.Label.ToString().Trim().StripTags();
                 if (string.IsNullOrEmpty(label)) continue;

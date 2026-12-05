@@ -59,6 +59,12 @@ public static class ArchivePatch
         }
     }
 
+    /// <summary>Whether the event filter allows this archivable to reach the AI (triggers and context).</summary>
+    public static bool IsArchivableEnabled(IArchivable archivable)
+    {
+        return archivable != null && ShouldProcessArchivable(archivable);
+    }
+
     private static bool ShouldProcessArchivable(IArchivable archivable)
     {
         var settings = Settings.Get();
