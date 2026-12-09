@@ -516,6 +516,11 @@ public static class ContextBuilder
                         intentSb.Append($"\nTone toward {partnerName}: Guarded, curt, or distant due to underlying friction. Reserved without being openly aggressive.");
                     }
                 }
+                else if (mainPawn.HasAffectionateTension(partner))
+                {
+                    string partnerName = PromptService.GetUniqueName(partner, pawns);
+                    intentSb.Append($"\nTone toward {partnerName}: Lingering tension from a recent incident despite genuine affection.");
+                }
                 else if (isStrangerEncounter)
                 {
                     string partnerName = PromptService.GetUniqueName(partner, pawns);

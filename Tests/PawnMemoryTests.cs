@@ -492,6 +492,10 @@ public class PawnMemoryTests
         string rivalStr = MemoryFormatter.FormatSeniority(sharedYears, -30);
         Assert.Equal("History: 3 years of bitter coexistence in colony", rivalStr);
 
+        // Mildly negative opinion: neutral history
+        Assert.Equal("History: 3 years in colony", MemoryFormatter.FormatSeniority(sharedYears, -10));
+        Assert.Equal("History: 3 years of bitter coexistence in colony", MemoryFormatter.FormatSeniority(sharedYears, -20));
+
         // Under 1 year (0 years)
         string zeroYearsStr = MemoryFormatter.FormatSeniority(0, 50);
         Assert.Equal(string.Empty, zeroYearsStr);

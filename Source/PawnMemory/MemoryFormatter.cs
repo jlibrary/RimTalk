@@ -223,7 +223,7 @@ public static class MemoryFormatter
 
     /// <summary>
     /// Formats colony seniority between two pawns.
-    /// Distinguishes between warm bond and bitter coexistence based on opinion.
+    /// Distinguishes between warm bond, neutral history, and bitter coexistence based on opinion.
     /// </summary>
     public static string FormatSeniority(int years, int opinion)
     {
@@ -231,6 +231,9 @@ public static class MemoryFormatter
         string yearStr = years == 1 ? "1 year" : $"{years} years";
         if (opinion >= 0)
             return $"Bond: {yearStr} together in colony";
+        // Mildly negative opinion is neutral history, not bitterness (matches relational friction threshold)
+        if (opinion > -20)
+            return $"History: {yearStr} in colony";
         return $"History: {yearStr} of bitter coexistence in colony";
     }
 

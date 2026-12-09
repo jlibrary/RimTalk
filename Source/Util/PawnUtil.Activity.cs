@@ -93,41 +93,45 @@ public static partial class PawnUtil
 
         float opinion = pawn.relations?.OpinionOf(target) ?? 0f;
 
-        if (opinion <= -40f)
-            isSevere = true;
-
         MemoryHookService.SyncActiveSocialThoughts(pawn, target);
 
-        var hediff = Hediff_Persona.GetOrAddNew(pawn);
-        bool hasFrictionFromMemory = false;
-        if (hediff?.Memories != null)
-        {
-            int currentTick = Current.ProgramState == ProgramState.Playing ? GenTicks.TicksGame : 0;
-            const float halfLife = PawnMemoryTracker.DefaultHalfLifeDays;
+        // Babies cry and fuss by nature; their mechanical opinion penalties shouldn't read as grudges
+        if (pawn.IsBaby() || target.IsBaby()) return false;
 
-            for (int i = 0; i < hediff.Memories.Count; i++)
+        float lowestMemoryScore = GetLowestMemoryScore(pawn, target);
+        return RelationalFriction.Evaluate(opinion, lowestMemoryScore, out isSevere);
+    }
+
+    internal static bool HasAffectionateTension(this Pawn pawn, Pawn target)
+    {
+        if (pawn == null || target == null || pawn == target) return false;
+        if (target.IsEnemy() || pawn.IsBaby() || target.IsBaby()) return false;
+
+        float opinion = pawn.relations?.OpinionOf(target) ?? 0f;
+        return RelationalFriction.IsAffectionateTension(opinion, GetLowestMemoryScore(pawn, target));
+    }
+
+    private static float GetLowestMemoryScore(Pawn pawn, Pawn target)
+    {
+        var hediff = Hediff_Persona.GetOrAddNew(pawn);
+        float lowestMemoryScore = 0f;
+        if (hediff?.Memories == null) return lowestMemoryScore;
+
+        int currentTick = Current.ProgramState == ProgramState.Playing ? GenTicks.TicksGame : 0;
+        const float halfLife = PawnMemoryTracker.DefaultHalfLifeDays;
+
+        for (int i = 0; i < hediff.Memories.Count; i++)
+        {
+            var m = hediff.Memories[i];
+            if (m != null && m.TargetPawnId == target.thingIDNumber)
             {
-                var m = hediff.Memories[i];
-                if (m != null && m.TargetPawnId == target.thingIDNumber)
-                {
-                    float score = m.GetRecallScore(currentTick, halfLife);
-                    if (score <= -30f)
-                    {
-                        isSevere = true;
-                        return true;
-                    }
-                    if (score <= -15f)
-                    {
-                        hasFrictionFromMemory = true;
-                    }
-                }
+                float score = m.GetRecallScore(currentTick, halfLife);
+                if (score < lowestMemoryScore)
+                    lowestMemoryScore = score;
             }
         }
 
-        if (isSevere)
-            return true;
-
-        return opinion <= -20f || hasFrictionFromMemory;
+        return lowestMemoryScore;
     }
 
     internal static string GetActivity(this Pawn pawn)
