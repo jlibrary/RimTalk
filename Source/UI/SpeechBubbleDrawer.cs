@@ -228,10 +228,13 @@ public static class SpeechBubbleDrawer
             Text.Font = targetFont;
             Text.Anchor = TextAnchor.MiddleCenter;
 
+            // Two passes so selected pawns' bubbles are drawn last and stay on top
+            for (int pass = 0; pass < 2; pass++)
             for (int i = 0; i < ActiveBubbles.Count; i++)
             {
                 SpeechBubble bubble = ActiveBubbles[i];
                 Pawn pawn = bubble.Pawn;
+                if (Find.Selector.IsSelected(pawn) != (pass == 1)) continue;
 
                 // Frustum Culling: Skip immediately if not visible on screen
                 if (pawn.Map.fogGrid.IsFogged(pawn.Position)) continue;
