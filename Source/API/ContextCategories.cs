@@ -22,6 +22,7 @@ public static class ContextCategories
         public static readonly ContextCategory Role = new("role", ContextType.Pawn);
         public static readonly ContextCategory Job = new("job", ContextType.Pawn);
         public static readonly ContextCategory Personality = new("personality", ContextType.Pawn);
+        public static readonly ContextCategory Speech = new("speech", ContextType.Pawn);
         public static readonly ContextCategory Mood = new("mood", ContextType.Pawn);
         public static readonly ContextCategory MoodPercent = new("moodpercent", ContextType.Pawn);
         public static readonly ContextCategory Profile = new("profile", ContextType.Pawn);

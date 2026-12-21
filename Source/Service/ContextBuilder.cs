@@ -269,6 +269,10 @@ public static class ContextBuilder
         return null;
     }
 
+    /// <summary>States that a participant cannot speak and why, so the model never expects lines from them.</summary>
+    public static string GetSpeechContext(Pawn pawn) =>
+        pawn.GetSpeechImpairmentReason() is { } reason ? $"RimTalk.CannotSpeak.Line".Translate(reason) : null;
+
     public static string GetMoodContext(Pawn pawn, PromptService.InfoLevel infoLevel)
     {
         var contextSettings = Settings.Get().Context;
@@ -397,8 +401,8 @@ public static class ContextBuilder
 
         if (talkRequest.IsAnnouncement)
         {
-            var speaker = talkRequest.Recipient != null && talkRequest.Recipient.IsPlayer() 
-                ? talkRequest.Recipient 
+            var speaker = talkRequest.Recipient != null && talkRequest.Recipient.IsPlayer()
+                ? talkRequest.Recipient
                 : talkRequest.Initiator;
             var speakerName = PromptService.GetUniqueName(speaker, pawns);
             var listeners = pawns.Where(p => p != speaker && !p.IsPlayer()).ToList();
@@ -533,7 +537,7 @@ public static class ContextBuilder
             {
                 string mentalLabel = mainPawn.MentalStateDef?.LabelCap ?? "distressed";
                 string baseDirective = $"in mental break ({mentalLabel}): express raw distress or unstable emotions, vary emotional focus, avoid repeating exact phrases";
-                
+
                 string topicKeywords = TopicService.ResolveMentalBreakTopicForRequest(talkRequest, mainPawn);
                 if (topicKeywords != null)
                 {
@@ -615,10 +619,10 @@ public static class ContextBuilder
     public static void BuildLocationContext(StringBuilder sb, ContextSettings contextSettings, Pawn mainPawn)
     {
         if (!contextSettings.IncludeLocationAndTemperature) return;
-        
+
         var locationStatus = ContextHelper.GetPawnLocationStatus(mainPawn);
         if (string.IsNullOrEmpty(locationStatus)) return;
-        
+
         var temperature = Mathf.RoundToInt(mainPawn.Position.GetTemperature(mainPawn.Map));
         var room = mainPawn.GetRoom();
         var roomRole = room is { PsychologicallyOutdoors: false } ? room.Role?.label ?? "Room" : "";
@@ -626,7 +630,7 @@ public static class ContextBuilder
         var locationInfo = string.IsNullOrEmpty(roomRole)
             ? $"{locationStatus};{temperature}C"
             : $"{locationStatus};{temperature}C;{roomRole}";
-        
+
         AppendInjectedPawnSections(sb, mainPawn, ContextCategories.Pawn.Location, ContextHookRegistry.InjectPosition.Before);
         // Apply pawn hooks (location is now a pawn property)
         locationInfo = ContextHookRegistry.ApplyPawnHooks(
