@@ -759,4 +759,6 @@ Scriban 魔法 (动态内容)
 
     <!-- Context / Pawn Status -->
     <RimTalk.PawnUtil.Self>自己</RimTalk.PawnUtil.Self>
+    <RimTalk.CannotSpeak.Line>言语：无法说话（{0}）</RimTalk.CannotSpeak.Line>
+    <RimTalk.CannotSpeak.Unable>没有/丧失发声能力</RimTalk.CannotSpeak.Unable>
 </LanguageData>

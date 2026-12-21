@@ -27,7 +27,6 @@ public static partial class PawnUtil
         if (pawn.DestroyedOrNull() || !pawn.Spawned || pawn.Dead) return false;
         if (!pawn.RaceProps.Humanlike) return false;
         if (pawn.RaceProps.intelligence < Intelligence.Humanlike) return false;
-        if (!pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking)) return false;
         if (pawn.skills?.GetSkill(SkillDefOf.Social) == null) return false;
 
         RimTalkSettings settings = Settings.Get();
@@ -39,6 +38,29 @@ public static partial class PawnUtil
                (settings.AllowOtherFactionsToTalk && pawn.IsVisitor()) ||
                (settings.AllowEnemiesToTalk && pawn.IsEnemy()) ||
                (pawn.Faction == null && !pawn.HostileTo(Faction.OfPlayer));
+    }
+
+    /// <summary>
+    /// Returns a localized reason the pawn cannot speak, or null when Talking is functional.
+    /// Talking is zeroed either by missing jaw/neck/tongue (the body tags feeding the capacity)
+    /// or by zeroIfCannotBeAwake when consciousness drops below the CanBeAwake threshold.
+    /// </summary>
+    public static string GetSpeechImpairmentReason(this Pawn pawn)
+    {
+        if (pawn?.health?.capacities is not { } capacities 
+            || capacities.CapableOf(PawnCapacityDefOf.Talking)
+            || pawn.HasVocalLink())
+            return null;
+
+#if V1_6
+        if (pawn.IsDeactivated())
+            return "Deactivated".Translate();
+#endif
+
+        if (!capacities.CanBeAwake)
+            return "Unconscious".Translate();
+
+        return "RimTalk.CannotSpeak.Unable".Translate();
     }
 
     public static HashSet<Hediff> GetHediffs(this Pawn pawn)

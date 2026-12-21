@@ -333,6 +333,9 @@ public static class PromptService
         var personality = Cache.Get(pawn)?.Personality;
         AppendWithHook(sb, pawn, ContextCategories.Pawn.Personality, personality != null ? $"Personality: {personality}" : null);
 
+        // Always surface muteness (before the enemy early-return) so the model knows this participant cannot produce speech
+        AppendWithHook(sb, pawn, ContextCategories.Pawn.Speech, ContextBuilder.GetSpeechContext(pawn));
+
         // Stop here for invaders
         if (pawn.IsEnemy())
             return sb.ToString();
