@@ -172,8 +172,20 @@ public class SpeechBubble
                 continue;
             }
 
+            int cjkBreak = BubbleLineBreaker.FindCjkBreak(current, c);
+            if (cjkBreak > 0)
+            {
+                string line = current.Substring(0, cjkBreak);
+                sb.Append(line).Append('\n');
+                maxMeasuredLineWidth = Mathf.Max(maxMeasuredLineWidth, Verse.Text.CalcSize(line).x);
+                // Don't start the next line with a space
+                current = (current.Substring(cjkBreak) + c).TrimStart(' ');
+                continue;
+            }
+
+            bool isPunct = BubbleLineBreaker.IsClosingPunctuation(c);
             int lastSpace = current.LastIndexOf(' ');
-            if (lastSpace > 0 && c < 0x2E80)
+            if (lastSpace > 0 && (c < 0x2E80 || isPunct))
             {
                 string line = current.Substring(0, lastSpace);
                 sb.Append(line).Append('\n');
@@ -182,7 +194,6 @@ public class SpeechBubble
             }
             else
             {
-                bool isPunct = c is '、' or '。' or '！' or '？' or '!' or '?' or '.' or ',' or ')' or '」';
                 if (isPunct && current.Length > 1)
                 {
                     string line = current.Substring(0, current.Length - 1);
