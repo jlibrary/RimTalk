@@ -49,6 +49,7 @@
         <Compile Include="../Source/Client/Payload.cs" Link="Linked/Payload.cs" />
         <Compile Include="../Source/Error/AIRequestException.cs" Link="Linked/AIRequestException.cs" />
         <Compile Include="../Source/Error/QuotaExceededException.cs" Link="Linked/QuotaExceededException.cs" />
+        <Compile Include="../Source/Error/ServerBusyRetry.cs" Link="Linked/ServerBusyRetry.cs" />
         <Compile Include="../Source/Service/BusyGate.cs" Link="Linked/BusyGate.cs" />
         <Compile Include="../Source/Prompt/Data/VariableStore.cs" Link="Linked/VariableStore.cs" />
         <Compile Include="../Source/Prompt/Data/SessionVariableStore.cs" Link="Linked/SessionVariableStore.cs" />

@@ -332,7 +332,12 @@ public class OpenAIClient(
             }
 
             string errorMsg = ErrorUtil.ExtractErrorMessage(errorText) ?? response.ReasonPhrase;
-            Logger.Warning($"Request failed: {statusCode} - {errorMsg}");
+            string failureLog = $"Request failed: {statusCode} - {errorMsg}";
+            // Simple Google mode resends on 503 many times; the final failure is still logged as a warning.
+            if (statusCode == 503 && _provider == AIProvider.Google && Settings.Get()?.UseSimpleConfig == true)
+                Logger.Debug(failureLog);
+            else
+                Logger.Warning(failureLog);
             throw new AIRequestException(errorMsg,
                 new Payload(_endpointUrl, model, jsonContent, errorText, 0, errorMsg) { StatusCode = statusCode });
         }

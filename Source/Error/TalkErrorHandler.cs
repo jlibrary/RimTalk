@@ -92,6 +92,9 @@ public static class AIErrorHandler
 
             try
             {
+                // Only the free Google model is overloaded often enough to need repeated tries.
+                if (settings.UseSimpleConfig && settings.SimpleProvider != AIProvider.Player2)
+                    return await ServerBusyRetry.RunAsync(operation, AIService.CurrentCancellationToken);
                 return await operation();
             }
             catch (OperationCanceledException)
