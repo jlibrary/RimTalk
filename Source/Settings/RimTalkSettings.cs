@@ -100,6 +100,7 @@ public class RimTalkSettings : ModSettings
     public bool EnableDialoguePresets = false;
     public string LastLoadedLanguage = null;
     public List<CustomDialoguePreset> DialoguePresets = [];
+    public List<PersonaPreset> PersonaPresets = [];
     public Settings.PlayerDialogueMode PlayerDialogueMode = Settings.PlayerDialogueMode.Manual;
     public string PlayerName = "Player";
     public string PlayerPersona = "";
@@ -379,6 +380,8 @@ public class RimTalkSettings : ModSettings
             EnableDialoguePresets = savedEnablePresets ?? (DialoguePresets?.Exists(p => p.IsEnabled) == true);
         }
         Scribe_Values.Look(ref LastLoadedLanguage, "lastLoadedLanguage");
+        Scribe_Collections.Look(ref PersonaPresets, "personaPresets", LookMode.Deep);
+        PersonaPresets ??= [];
 
         // Initialize collections if null
         if (CloudConfigs == null)

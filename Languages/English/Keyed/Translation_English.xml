@@ -312,6 +312,13 @@ Crucial Tips:
     <RimTalk.PersonaEditor.Clear>Clear</RimTalk.PersonaEditor.Clear>
     <RimTalk.PersonaEditor.TabPersonality>Personality</RimTalk.PersonaEditor.TabPersonality>
     <RimTalk.PersonaEditor.TabMemories>Memories</RimTalk.PersonaEditor.TabMemories>
+    <RimTalk.PersonaPreset.Button>Presets</RimTalk.PersonaPreset.Button>
+    <RimTalk.PersonaPreset.SaveCurrent>Save current as preset...</RimTalk.PersonaPreset.SaveCurrent>
+    <RimTalk.PersonaPreset.SaveCurrentEmpty>Save current as preset (empty)</RimTalk.PersonaPreset.SaveCurrentEmpty>
+    <RimTalk.PersonaPreset.Name>Preset name</RimTalk.PersonaPreset.Name>
+    <RimTalk.PersonaPreset.Saved>Saved persona preset: {0}</RimTalk.PersonaPreset.Saved>
+    <RimTalk.PersonaPreset.OverwriteConfirm>Preset '{0}' already exists. Overwrite it?</RimTalk.PersonaPreset.OverwriteConfirm>
+    <RimTalk.PersonaPreset.DeleteConfirm>Delete preset '{0}'?</RimTalk.PersonaPreset.DeleteConfirm>
     <RimTalk.Memory.ConsolidateNow>Prune Faded</RimTalk.Memory.ConsolidateNow>
     <RimTalk.Memory.ClearAll>Clear All</RimTalk.Memory.ClearAll>
     <RimTalk.Memory.ClearAllConfirm>Are you sure you want to clear all memories for {0}?</RimTalk.Memory.ClearAllConfirm>

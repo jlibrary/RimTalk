@@ -311,6 +311,13 @@ Scriban 매직 (동적 콘텐츠)
     <RimTalk.PersonaEditor.Clear>지우기</RimTalk.PersonaEditor.Clear>
     <RimTalk.PersonaEditor.TabPersonality>대화 스타일</RimTalk.PersonaEditor.TabPersonality>
     <RimTalk.PersonaEditor.TabMemories>기억 및 지침</RimTalk.PersonaEditor.TabMemories>
+    <RimTalk.PersonaPreset.Button>프리셋</RimTalk.PersonaPreset.Button>
+    <RimTalk.PersonaPreset.SaveCurrent>현재 내용 저장...</RimTalk.PersonaPreset.SaveCurrent>
+    <RimTalk.PersonaPreset.SaveCurrentEmpty>현재 내용 저장 (내용 없음)</RimTalk.PersonaPreset.SaveCurrentEmpty>
+    <RimTalk.PersonaPreset.Name>프리셋 이름</RimTalk.PersonaPreset.Name>
+    <RimTalk.PersonaPreset.Saved>페르소나 프리셋 저장됨: {0}</RimTalk.PersonaPreset.Saved>
+    <RimTalk.PersonaPreset.OverwriteConfirm>'{0}' 프리셋이 이미 있습니다. 덮어쓸까요?</RimTalk.PersonaPreset.OverwriteConfirm>
+    <RimTalk.PersonaPreset.DeleteConfirm>'{0}' 프리셋을 삭제할까요?</RimTalk.PersonaPreset.DeleteConfirm>
     <RimTalk.Memory.ConsolidateNow>희미한 기억 정리</RimTalk.Memory.ConsolidateNow>
     <RimTalk.Memory.ClearAll>모두 지우기</RimTalk.Memory.ClearAll>
     <RimTalk.Memory.ClearAllConfirm>{0}의 모든 기억을 삭제하시겠습니까?</RimTalk.Memory.ClearAllConfirm>

@@ -285,6 +285,13 @@ Scribanマジック (動的コンテンツ)
     <RimTalk.PersonaEditor.Clear>クリア</RimTalk.PersonaEditor.Clear>
     <RimTalk.PersonaEditor.TabPersonality>性格</RimTalk.PersonaEditor.TabPersonality>
     <RimTalk.PersonaEditor.TabMemories>記憶と指針</RimTalk.PersonaEditor.TabMemories>
+    <RimTalk.PersonaPreset.Button>プリセット</RimTalk.PersonaPreset.Button>
+    <RimTalk.PersonaPreset.SaveCurrent>現在の内容を保存...</RimTalk.PersonaPreset.SaveCurrent>
+    <RimTalk.PersonaPreset.SaveCurrentEmpty>現在の内容を保存（内容なし）</RimTalk.PersonaPreset.SaveCurrentEmpty>
+    <RimTalk.PersonaPreset.Name>プリセット名</RimTalk.PersonaPreset.Name>
+    <RimTalk.PersonaPreset.Saved>ペルソナプリセットを保存しました: {0}</RimTalk.PersonaPreset.Saved>
+    <RimTalk.PersonaPreset.OverwriteConfirm>プリセット「{0}」は既に存在します。上書きしますか？</RimTalk.PersonaPreset.OverwriteConfirm>
+    <RimTalk.PersonaPreset.DeleteConfirm>プリセット「{0}」を削除しますか？</RimTalk.PersonaPreset.DeleteConfirm>
     <RimTalk.Memory.ConsolidateNow>薄れた記憶の整理</RimTalk.Memory.ConsolidateNow>
     <RimTalk.Memory.ClearAll>全て消去</RimTalk.Memory.ClearAll>
     <RimTalk.Memory.ClearAllConfirm>{0} の記憶をすべて消去してもよろしいですか？</RimTalk.Memory.ClearAllConfirm>

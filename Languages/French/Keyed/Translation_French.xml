@@ -286,6 +286,13 @@ Conseils Cruciaux :
     <RimTalk.PersonaEditor.Clear>Effacer</RimTalk.PersonaEditor.Clear>
     <RimTalk.PersonaEditor.TabPersonality>Personnalité</RimTalk.PersonaEditor.TabPersonality>
     <RimTalk.PersonaEditor.TabMemories>Souvenirs</RimTalk.PersonaEditor.TabMemories>
+    <RimTalk.PersonaPreset.Button>Préréglages</RimTalk.PersonaPreset.Button>
+    <RimTalk.PersonaPreset.SaveCurrent>Enregistrer le contenu actuel...</RimTalk.PersonaPreset.SaveCurrent>
+    <RimTalk.PersonaPreset.SaveCurrentEmpty>Enregistrer le contenu actuel (vide)</RimTalk.PersonaPreset.SaveCurrentEmpty>
+    <RimTalk.PersonaPreset.Name>Nom du préréglage</RimTalk.PersonaPreset.Name>
+    <RimTalk.PersonaPreset.Saved>Préréglage de persona enregistré : {0}</RimTalk.PersonaPreset.Saved>
+    <RimTalk.PersonaPreset.OverwriteConfirm>Le préréglage « {0} » existe déjà. Le remplacer ?</RimTalk.PersonaPreset.OverwriteConfirm>
+    <RimTalk.PersonaPreset.DeleteConfirm>Supprimer le préréglage « {0} » ?</RimTalk.PersonaPreset.DeleteConfirm>
     <RimTalk.Memory.ConsolidateNow>Élaguer les souvenirs estompés</RimTalk.Memory.ConsolidateNow>
     <RimTalk.Memory.ClearAll>Tout effacer</RimTalk.Memory.ClearAll>
     <RimTalk.Memory.ClearAllConfirm>Êtes-vous sûr de vouloir effacer tous les souvenirs de {0} ?</RimTalk.Memory.ClearAllConfirm>

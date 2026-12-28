@@ -282,6 +282,13 @@ Scriban 魔法 (动态内容)
     <RimTalk.PersonaEditor.Clear>清除</RimTalk.PersonaEditor.Clear>
     <RimTalk.PersonaEditor.TabPersonality>人格</RimTalk.PersonaEditor.TabPersonality>
     <RimTalk.PersonaEditor.TabMemories>记忆与指令</RimTalk.PersonaEditor.TabMemories>
+    <RimTalk.PersonaPreset.Button>预设</RimTalk.PersonaPreset.Button>
+    <RimTalk.PersonaPreset.SaveCurrent>将当前内容存为预设...</RimTalk.PersonaPreset.SaveCurrent>
+    <RimTalk.PersonaPreset.SaveCurrentEmpty>将当前内容存为预设（内容为空）</RimTalk.PersonaPreset.SaveCurrentEmpty>
+    <RimTalk.PersonaPreset.Name>预设名称</RimTalk.PersonaPreset.Name>
+    <RimTalk.PersonaPreset.Saved>已保存人格预设：{0}</RimTalk.PersonaPreset.Saved>
+    <RimTalk.PersonaPreset.OverwriteConfirm>预设“{0}”已存在。要覆盖吗？</RimTalk.PersonaPreset.OverwriteConfirm>
+    <RimTalk.PersonaPreset.DeleteConfirm>要删除预设“{0}”吗？</RimTalk.PersonaPreset.DeleteConfirm>
     <RimTalk.Memory.ConsolidateNow>清理淡忘记忆</RimTalk.Memory.ConsolidateNow>
     <RimTalk.Memory.ClearAll>清空全部</RimTalk.Memory.ClearAll>
     <RimTalk.Memory.ClearAllConfirm>确定要清空 {0} 的所有记忆吗？</RimTalk.Memory.ClearAllConfirm>

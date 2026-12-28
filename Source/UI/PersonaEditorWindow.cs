@@ -233,8 +233,23 @@ public class PersonaEditorWindow : Window
         GUI.color = prevColor;
     }
 
+    /// <summary>Drawn in the empty space to the right of the tabs.</summary>
+    private void DrawPresetButton(Rect tabBaseRect)
+    {
+        Rect buttonRect = new Rect(tabBaseRect.xMax - 100f, tabBaseRect.y - 28f, 100f, 26f);
+        if (!UIUtil.ButtonText(buttonRect, "RimTalk.PersonaPreset.Button".Translate())) return;
+
+        PersonaPresetMenu.Open(_editingPersonality, _talkInitiationWeight, _pawn.LabelShort, preset =>
+        {
+            _editingPersonality = preset.Persona;
+            _talkInitiationWeight = preset.Chattiness;
+        });
+    }
+
     private void DrawPersonalityTab(Rect inRect)
     {
+        DrawPresetButton(inRect);
+
         // Instruction text
         Text.Font = GameFont.Small;
         const float contentTopPadding = 8f;

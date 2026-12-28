@@ -285,6 +285,13 @@
     <RimTalk.PersonaEditor.Clear>Очистить</RimTalk.PersonaEditor.Clear>
     <RimTalk.PersonaEditor.TabPersonality>Личность</RimTalk.PersonaEditor.TabPersonality>
     <RimTalk.PersonaEditor.TabMemories>Воспоминания</RimTalk.PersonaEditor.TabMemories>
+    <RimTalk.PersonaPreset.Button>Пресеты</RimTalk.PersonaPreset.Button>
+    <RimTalk.PersonaPreset.SaveCurrent>Сохранить текущее как пресет...</RimTalk.PersonaPreset.SaveCurrent>
+    <RimTalk.PersonaPreset.SaveCurrentEmpty>Сохранить текущее как пресет (пусто)</RimTalk.PersonaPreset.SaveCurrentEmpty>
+    <RimTalk.PersonaPreset.Name>Название пресета</RimTalk.PersonaPreset.Name>
+    <RimTalk.PersonaPreset.Saved>Пресет персоны сохранён: {0}</RimTalk.PersonaPreset.Saved>
+    <RimTalk.PersonaPreset.OverwriteConfirm>Пресет «{0}» уже существует. Перезаписать?</RimTalk.PersonaPreset.OverwriteConfirm>
+    <RimTalk.PersonaPreset.DeleteConfirm>Удалить пресет «{0}»?</RimTalk.PersonaPreset.DeleteConfirm>
     <RimTalk.Memory.ConsolidateNow>Очистить забытые</RimTalk.Memory.ConsolidateNow>
     <RimTalk.Memory.ClearAll>Очистить все</RimTalk.Memory.ClearAll>
     <RimTalk.Memory.ClearAllConfirm>Вы уверены, что хотите удалить все воспоминания для {0}?</RimTalk.Memory.ClearAllConfirm>
