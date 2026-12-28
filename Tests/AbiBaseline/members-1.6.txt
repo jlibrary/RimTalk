@@ -347,7 +347,6 @@ F System.Boolean RimTalk.UI.SpeechBubble::IsDowned
 F System.Boolean RimTalk.UI.SpeechBubble::IsUrgent
 F System.Boolean RimTalk.UI.SpeechBubbleDrawer::SuppressForScreenshot
 F System.Boolean modreq(System.Runtime.CompilerServices.IsVolatile) RimTalk.Compatibility.CharacterEditorCompatibilityPatch::_patched
-F System.Boolean modreq(System.Runtime.CompilerServices.IsVolatile) RimTalk.Compatibility.PersonaDirectorCompatibilityPatch::_patched
 F System.Boolean modreq(System.Runtime.CompilerServices.IsVolatile) RimTalk.Data.PawnState::_isGeneratingTalk
 F System.Boolean modreq(System.Runtime.CompilerServices.IsVolatile) RimTalk.Service.AIService::_busy
 F System.Collections.Concurrent.ConcurrentDictionary`2<System.Guid,System.Byte> RimTalk.Data.TalkHistory::IgnoredCache
@@ -1094,7 +1093,6 @@ M System.Boolean RimTalk.Client.Player2.Player2AuthService::get_IsAuthenticating
 M System.Boolean RimTalk.Compatibility.BubbleCompatibilityPatch::OnBubblerAddPrefix(Verse.LogEntry)
 M System.Boolean RimTalk.Compatibility.BubbleCompatibilityPatch::OnBubblerDrawPrefix()
 M System.Boolean RimTalk.Compatibility.BubbleCompatibilityPatch::get_IsBubblesModLoaded()
-M System.Boolean RimTalk.Compatibility.PersonaDirectorCompatibilityPatch::Prefix_DirectorFeaturesPostfix(System.Object[])
 M System.Boolean RimTalk.Data.ApiLog::get_IsError()
 M System.Boolean RimTalk.Data.Hediff_Persona::TryMarkAsSpoken(RimWorld.Thought)
 M System.Boolean RimTalk.Data.Hediff_Persona::UpdateDirectives(System.Collections.Generic.List`1<System.String>)
@@ -2020,8 +2018,6 @@ M System.Void RimTalk.Compatibility.CharacterEditorCompatibilityPatch::.cctor()
 M System.Void RimTalk.Compatibility.CharacterEditorCompatibilityPatch::AppendPersonaData(Verse.Pawn,System.String&)
 M System.Void RimTalk.Compatibility.CharacterEditorCompatibilityPatch::RestorePersonaData(Verse.Pawn,System.String)
 M System.Void RimTalk.Compatibility.CharacterEditorCompatibilityPatch::TryPatch(HarmonyLib.Harmony)
-M System.Void RimTalk.Compatibility.PersonaDirectorCompatibilityPatch::.cctor()
-M System.Void RimTalk.Compatibility.PersonaDirectorCompatibilityPatch::TryPatch(HarmonyLib.Harmony)
 M System.Void RimTalk.Compatibility.PresetMigrator::Migrate(System.Collections.Generic.List`1<RimTalk.Prompt.PromptPreset>)
 M System.Void RimTalk.CustomDialoguePreset::.ctor()
 M System.Void RimTalk.CustomDialoguePreset::.ctor(System.String,System.String,System.Boolean,System.Boolean,System.Boolean)
@@ -2738,7 +2734,6 @@ T RimTalk.Client.Player2.Player2TokenResponse
 T RimTalk.Client.Player2.Usage
 T RimTalk.Compatibility.BubbleCompatibilityPatch
 T RimTalk.Compatibility.CharacterEditorCompatibilityPatch
-T RimTalk.Compatibility.PersonaDirectorCompatibilityPatch
 T RimTalk.Compatibility.PresetMigrator
 T RimTalk.ContextPreset
 T RimTalk.CustomDialoguePreset

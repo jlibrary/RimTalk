@@ -72,6 +72,7 @@ public class ApiCompatibilityTests
     {
         "RimTalk.Client.Player2.Player2StreamHandler",
         "RimTalk.Client.Player2.Player2StreamChunk",
+        "RimTalk.Compatibility.PersonaDirectorCompatibilityPatch",
     };
 
     [Fact]
